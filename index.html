@@ -242,6 +242,96 @@
             border: none;
             color: var(--text-primary);
             cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn i {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mobile-menu-links li {
+            margin: 20px 0;
+        }
+
+        .mobile-menu-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 10px 20px;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu-cta {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50px;
+            color: var(--bg-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu-close i {
+            width: 28px;
+            height: 28px;
         }
 
         /* Hero Section */
@@ -1603,28 +1693,52 @@
 
         @media (max-width: 992px) {
             .nav {
-                padding: 15px 24px;
+                padding: 15px 20px;
             }
 
             .nav-links {
                 display: none;
             }
 
+            .nav-cta {
+                display: none;
+            }
+
             .mobile-menu-btn {
-                display: block;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .hero-container {
                 grid-template-columns: 1fr;
-                gap: 60px;
+                gap: 50px;
             }
 
             .hero {
-                padding: 100px 24px 60px;
+                padding: 100px 20px 60px;
+                min-height: auto;
             }
 
             .hero-visual {
                 order: -1;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
             }
 
             .contact-container {
@@ -1632,85 +1746,306 @@
             }
 
             section {
-                padding: 80px 24px;
+                padding: 60px 20px;
             }
 
             .apps-portfolio {
-                padding: 80px 24px;
+                padding: 60px 20px;
             }
 
             .apps-hero {
                 flex-direction: column;
                 align-items: flex-start;
+                padding: 20px;
             }
 
             .apps-meta {
                 text-align: left;
             }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
         }
 
         @media (max-width: 768px) {
-            .hero-stats {
-                gap: 24px;
+            .nav {
+                padding: 12px 16px;
             }
 
-            .stat-number {
+            .nav-logo {
+                font-size: 1.3rem;
+            }
+
+            .hero {
+                padding: 90px 16px 50px;
+            }
+
+            .hero-title {
                 font-size: 2rem;
             }
 
-            .skills-grid {
-                grid-template-columns: 1fr;
+            .hero-subtitle {
+                font-size: 1.1rem;
             }
 
-            .apps-grid {
-                grid-template-columns: 1fr;
+            .hero-description {
+                font-size: 1rem;
             }
 
-            .education-grid {
-                grid-template-columns: 1fr;
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
             }
 
-            .certifications-grid {
-                grid-template-columns: 1fr;
+            .stat-number {
+                font-size: 1.8rem;
             }
 
-            .form-row {
-                grid-template-columns: 1fr;
+            .stat-label {
+                font-size: 0.8rem;
             }
 
             .hero-buttons {
                 flex-direction: column;
+                width: 100%;
             }
 
             .btn-primary,
             .btn-secondary {
                 width: 100%;
                 justify-content: center;
+                padding: 14px 24px;
+            }
+
+            .code-window {
+                max-width: 100%;
+            }
+
+            .code-content {
+                padding: 16px;
+                font-size: 0.75rem;
+            }
+
+            .floating-icons {
+                display: none;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .skill-category {
+                padding: 24px;
+            }
+
+            .apps-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .apps-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .apps-left-controls {
+                flex-direction: column;
             }
 
             .apps-search {
                 min-width: 100%;
             }
 
+            .chip-row {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 8px;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .chip {
+                flex-shrink: 0;
+                font-size: 0.8rem;
+                padding: 8px 14px;
+            }
+
             .apps-stats {
-                justify-content: flex-start;
+                justify-content: space-between;
                 width: 100%;
             }
 
             .apps-stat {
                 flex: 1;
-                min-width: 100px;
+                min-width: 70px;
+                padding: 10px 8px;
             }
 
-            .chip-row {
+            .apps-stat .k {
+                font-size: 0.65rem;
+            }
+
+            .apps-stat .v {
+                font-size: 1.2rem;
+            }
+
+            .app-card-inner {
+                padding: 14px;
+            }
+
+            .app-link-box {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .app-link-box .url {
+                max-width: 100%;
+            }
+
+            .app-btns {
                 width: 100%;
             }
 
-            .chip {
+            .app-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 8px;
+                font-size: 0.75rem;
+            }
+
+            .experience-item {
+                padding-left: 30px;
+                padding-bottom: 40px;
+            }
+
+            .experience-card {
+                padding: 20px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .experience-meta {
+                align-items: flex-start;
+                margin-top: 10px;
+            }
+
+            .experience-title {
+                font-size: 1.1rem;
+            }
+
+            .experience-points li {
+                font-size: 0.9rem;
+                padding-left: 20px;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .education-card {
+                padding: 24px;
+            }
+
+            .certifications-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin-top: 40px;
+            }
+
+            .cert-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 24px;
+            }
+
+            .contact-info h3 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .footer {
+                padding: 40px 16px;
+            }
+
+            .footer-social {
+                gap: 12px;
+            }
+
+            .social-link {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.7rem;
+            }
+
+            .hero-stats {
+                width: 100%;
+            }
+
+            .stat-item {
                 flex: 1;
                 text-align: center;
-                font-size: 0.8rem;
-                padding: 8px 12px;
+            }
+
+            .apps-hero {
+                padding: 16px;
+            }
+
+            .apps-brand {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .apps-logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .apps-title {
+                font-size: 1.2rem;
+            }
+
+            .apps-sub {
+                font-size: 0.85rem;
+            }
+
+            .timeline-line {
+                left: 8px;
+            }
+
+            .timeline-dot {
+                left: 0;
+                width: 16px;
+                height: 16px;
+            }
+
+            .experience-item {
+                padding-left: 26px;
             }
         }
     </style>
@@ -1748,6 +2083,25 @@
             <i data-lucide="menu"></i>
         </button>
     </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <i data-lucide="x"></i>
+        </button>
+        <ul class="mobile-menu-links">
+            <li><a href="#hero" class="mobile-link">Home</a></li>
+            <li><a href="#apps-portfolio" class="mobile-link">Apps Portfolio</a></li>
+            <li><a href="#skills" class="mobile-link">Skills</a></li>
+            <li><a href="#experience" class="mobile-link">Experience</a></li>
+            <li><a href="#education" class="mobile-link">Education</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="mobile-menu-cta mobile-link">
+            <i data-lucide="send"></i>
+            Get In Touch
+        </a>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
@@ -2265,6 +2619,38 @@
         // Initialize Lucide icons
         lucide.createIcons();
 
+        // ====== MOBILE MENU ======
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+
         // ====== APPS DATA ======
         const APPS = [
             {"name":"Diamond Fresh Chicken Hub","play_url":"https://play.google.com/store/search?q=Diamond%20Fresh%20Chicken%20Hub&c=apps","appstore_url":"https://apps.apple.com/in/app/diamondfreshchicken/id6746551307","platforms":{"android":true,"ios":true}},
@@ -2464,12 +2850,18 @@
         
         // Navbar scroll effect
         const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
                 nav.classList.add('scrolled');
             } else {
                 nav.classList.remove('scrolled');
             }
+            
+            lastScroll = currentScroll;
         });
 
         // Reveal animations on scroll
@@ -2480,14 +2872,17 @@
                 const elementTop = element.getBoundingClientRect().top;
                 const windowHeight = window.innerHeight;
                 
-                if (elementTop < windowHeight - 100) {
+                if (elementTop < windowHeight - 80) {
                     element.classList.add('active');
                 }
             });
         };
 
         window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
+        window.addEventListener('load', () => {
+            revealOnScroll();
+            lucide.createIcons();
+        });
 
         // Smooth scroll for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2517,37 +2912,48 @@
             window.location.href = mailtoLink;
         });
 
-        // Parallax effect for floating icons
-        document.addEventListener('mousemove', (e) => {
-            const icons = document.querySelectorAll('.floating-icon');
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
-            
-            icons.forEach((icon, index) => {
-                const speed = (index + 1) * 10;
-                const xOffset = (x - 0.5) * speed;
-                const yOffset = (y - 0.5) * speed;
-                icon.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+        // Parallax effect for floating icons (desktop only)
+        if (window.innerWidth > 992) {
+            document.addEventListener('mousemove', (e) => {
+                const icons = document.querySelectorAll('.floating-icon');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                icons.forEach((icon, index) => {
+                    const speed = (index + 1) * 10;
+                    const xOffset = (x - 0.5) * speed;
+                    const yOffset = (y - 0.5) * speed;
+                    icon.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+                });
             });
-        });
+        }
 
         // Code window animation observer
         const codeWindow = document.querySelector('.code-window');
         const codeLines = document.querySelectorAll('.code-line');
         
-        const codeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    codeLines.forEach((line, index) => {
-                        line.style.animation = 'none';
-                        line.offsetHeight;
-                        line.style.animation = `typeIn 0.5s ease forwards ${0.5 + index * 0.2}s`;
-                    });
-                }
-            });
-        }, { threshold: 0.5 });
+        if (codeWindow) {
+            const codeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        codeLines.forEach((line, index) => {
+                            line.style.animation = 'none';
+                            line.offsetHeight;
+                            line.style.animation = `typeIn 0.5s ease forwards ${0.3 + index * 0.15}s`;
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
 
-        codeObserver.observe(codeWindow);
+            codeObserver.observe(codeWindow);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                closeMobileMenu();
+            }
+        });
     </script>
 </body>
 </html>
